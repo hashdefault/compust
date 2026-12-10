@@ -64,6 +64,8 @@ It multiplies the opacity that an application sets in
 How long a window takes to fade in when it opens and out when it closes, in
 milliseconds.
 Zero turns fades off.
+Later versions may also use it to ease other changes of opacity, such as
+those that focus brings.
 .TP
 .BR blur_radius " (integer, 0 to 16, default 4)"
 The approximate radius, in pixels, of the blur behind translucent windows,
@@ -94,8 +96,12 @@ Zero keeps corners square.
 A window's shadow and the blur behind it follow its corners, and a radius
 never exceeds half of the window's shorter side.
 .TP
-.BR max_fps " (integer, 1 to 1000, default 120)"
+.BR max_fps " (integer, 0 to 1000, default 120)"
 The most frames drawn in a second.
+Zero sets no limit: with
+.BR vsync ,
+Present paces the frames to the display; without it, an animation repaints
+as fast as the server allows.
 It does not make an idle desktop repaint.
 .TP
 .BR vsync " (boolean, default true)"
@@ -186,8 +192,9 @@ chooses the window that the window manager names in the root's
 .BR _NET_ACTIVE_WINDOW ;
 .B false
 chooses every other window, menus and docks included.
-Under a window manager that does not set that property, every window counts
-as focused.
+Under a window manager that does not set that property, this version counts
+every window as focused; a later version may follow the keyboard focus
+there instead.
 .PP
 It sets one or more of these:
 .TP

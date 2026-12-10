@@ -30,7 +30,7 @@ Cada linha leva ao seu registro.
 | [Trabalho de renderização](docs/ROADMAP.pt-BR.md#trabalho-de-renderização-quatro-etapas-concluídas-em-um-desktop) | Publicado na 0.3.0-beta.1; medido em um desktop | Cenas independentes de benchmark do Compust, empilhamento acompanhado sem consultas à árvore, repintura por regiões, reaproveitamento do desfoque e oclusão |
 | [Renderizador de GPU](docs/ROADMAP.pt-BR.md#backend-e-expansão-do-protocolo) | Opcional desde a 0.3.0-beta.1; registrado em um desktop | OpenGL ES por DRI3, desenhando os mesmos quadros que o XRender com diferença de até dois níveis de cor; o XRender continua como padrão e como retorno |
 | [Cantos arredondados](docs/ROADMAP.pt-BR.md#cantos-arredondados-implementados) | Na 0.3.0-beta.2; registrado em uma tela AMD/Xorg | Cantos de janela arredondados com suas sombras e o desfoque atrás delas, nos dois renderizadores, globalmente ou por regra |
-| [Versão estável 1.0](docs/ROADMAP.pt-BR.md#10-versão-estável) | Marco atual; seus recursos estão na 0.3.0-beta.2: [sombras](docs/ROADMAP.pt-BR.md#etapa-1-da-10-sombras), [suspensão da composição em tela cheia](docs/ROADMAP.pt-BR.md#etapa-1-da-10-suspensão-da-composição-em-tela-cheia) e [regras pelo foco](docs/ROADMAP.pt-BR.md#etapa-1-da-10-regras-pelo-foco) | NVIDIA e mais desktops, medições independentes de desempenho, testes de uso prolongado, testadores externos e empacotamento |
+| [Versão estável 1.0](docs/ROADMAP.pt-BR.md#10-versão-estável) | Marco atual; seus recursos estão na 0.3.0-beta.2: [sombras](docs/ROADMAP.pt-BR.md#etapa-1-da-10-sombras), [suspensão da composição em tela cheia](docs/ROADMAP.pt-BR.md#etapa-1-da-10-suspensão-da-composição-em-tela-cheia) e [regras pelo foco](docs/ROADMAP.pt-BR.md#etapa-1-da-10-regras-pelo-foco) | NVIDIA e mais desktops, medições independentes de desempenho, testes de uso prolongado, um mês de uso de uma versão candidata e empacotamento |
 
 | Ambiente | O que foi registrado |
 | --- | --- |
@@ -174,13 +174,13 @@ unredirect_fullscreen = false
 | Opção | Significado |
 | --- | --- |
 | `opacity` | Opacidade global de 0 a 100%, multiplicada pela opacidade do aplicativo |
-| `fade_ms` | Duração da abertura e do fechamento em milissegundos, de 0 a 65535; zero desativa a animação |
+| `fade_ms` | Duração da abertura e do fechamento em milissegundos, de 0 a 65535; zero desativa a animação. Versões futuras podem usá-lo também para suavizar outras mudanças de opacidade |
 | `blur_radius` | Raio aproximado do desfoque em pixels, de 0 a 16, arredondado para 2, 4, 8 ou 16; zero desativa o desfoque |
 | `shadow_radius` | Até onde a sombra se espalha além da janela, em pixels, de 0 a 64; zero, o padrão, não desenha sombras |
 | `shadow_offset_x`, `shadow_offset_y` | Onde a sombra fica em relação à janela, em pixels, de −64 a 64: para a direita e para baixo ou, com valores negativos, para a esquerda e para cima |
 | `shadow_opacity` | Quão escura a sombra é no ponto mais escuro, em porcentagem, de 0 a 100, multiplicada pela opacidade da janela |
 | `corner_radius` | Raio dos cantos arredondados das janelas em pixels, de 0 a 64; zero, o padrão, mantém os cantos quadrados |
-| `max_fps` | Limite de redesenho, de 1 a 1000; não garante essa taxa de quadros |
+| `max_fps` | Limite de redesenho, de 0 a 1000, em que 0 não limita e só o Present dita o ritmo; não garante essa taxa de quadros |
 | `vsync` | Usa Present quando disponível; `false` seleciona cópia direta com XRender |
 | `unredirect_fullscreen` | `true` suspende a composição enquanto uma janela opaca cobre a tela inteira; `false`, o padrão, compõe sempre |
 | `backend` | `"xrender"` desenha pelo servidor X; `"gl"` desenha com OpenGL ES na GPU do servidor e volta ao XRender com um aviso onde não puder |
@@ -260,7 +260,7 @@ Uma regra precisa de ao menos um dos quatro primeiros campos, que escolhem janel
 
 O Compust lê essas propriedades da janela do aplicativo, dentro da moldura do gerenciador de janelas, e as lê de novo quando mudam, como quando um título muda. Uma janela que não declara nenhum tipo conhecido pelo Compust é `dialog` quando é transitória para outra janela e o gerenciador de janelas a controla, e `normal` nos demais casos, como determina a EWMH. Uma propriedade ausente ou malformada não corresponde a nenhum texto. Uma janela em fechamento mantém as regras que tinha enquanto o fade termina.
 
-`focused` acompanha o `_NET_ACTIVE_WINDOW` da raiz, no qual o gerenciador de janelas indica a janela de aplicativo ativa; a moldura em volta dessa janela recebe o foco junto com ela. Uma regra com `focused = false` também corresponde a menus, dicas de ferramenta e docks, então uma regra feita para esmaecer janelas inativas costuma trazer também `window_type = "normal"`. Em um gerenciador de janelas que não define essa propriedade, toda janela conta como focada, e uma regra assim não muda nada. Openbox 3.6.1, i3 4.25.1, bspwm 0.9.12 e dwm 6.8 a definem; o Xmonad 0.18.1 só a define com `XMonad.Hooks.EwmhDesktops`.
+`focused` acompanha o `_NET_ACTIVE_WINDOW` da raiz, no qual o gerenciador de janelas indica a janela de aplicativo ativa; a moldura em volta dessa janela recebe o foco junto com ela. Uma regra com `focused = false` também corresponde a menus, dicas de ferramenta e docks, então uma regra feita para esmaecer janelas inativas costuma trazer também `window_type = "normal"`. Em um gerenciador de janelas que não define essa propriedade, esta versão conta toda janela como focada, e uma regra assim não muda nada; uma versão futura pode seguir ali o foco do teclado. Openbox 3.6.1, i3 4.25.1, bspwm 0.9.12 e dwm 6.8 a definem; o Xmonad 0.18.1 só a define com `XMonad.Hooks.EwmhDesktops`.
 
 ```sh
 ./target/release/compust --check-config --config compust.example.toml

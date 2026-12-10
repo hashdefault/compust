@@ -178,7 +178,9 @@ impl Compositor {
                         .renderer
                         .paint(&self.session, &self.scene, &self.config)?
                     {
-                        next_frame = Instant::now() + self.config.frame_interval();
+                        // Counting from the frame's start keeps the time spent painting it
+                        // from lowering the rate below max_fps.
+                        next_frame = now + self.config.frame_interval();
                     }
                 }
                 self.dirty = false;

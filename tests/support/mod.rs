@@ -326,6 +326,25 @@ impl Desktop {
         }
     }
 
+    /// The MSC of every pixmap the server shows on the overlay during `period`.
+    pub(crate) fn presentations_during(&self, id: u32, period: Duration) -> Result<Vec<u64>> {
+        let end = Instant::now() + period;
+        let mut mscs = Vec::new();
+        while Instant::now() < end {
+            match next_event(&self.conn, end) {
+                Ok(Event::PresentCompleteNotify(event))
+                    if event.event == id && event.kind == CompleteKind::PIXMAP =>
+                {
+                    mscs.push(event.msc);
+                }
+                Ok(_) => (),
+                Err(_) if Instant::now() >= end => break,
+                Err(error) => return Err(error),
+            }
+        }
+        Ok(mscs)
+    }
+
     fn notified(&self, id: u32, serial: u32) -> Result<u64> {
         let deadline = Instant::now() + Duration::from_secs(5);
         loop {

@@ -41,7 +41,7 @@ fn modes_that_would_ignore_an_option_are_rejected() {
 fn invalid_configuration_exits_with_failure_before_connecting() {
     use std::io::Write;
     let mut config = tempfile::NamedTempFile::new().unwrap();
-    write!(config, "max_fps = 0").unwrap();
+    write!(config, "max_fps = 1001").unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_compust"))
         .env_remove("DISPLAY")
         .args(["--check-config", "--config"])
@@ -77,7 +77,7 @@ fn discovers_configuration_in_xdg_config_home() {
     assert!(output.status.success());
     assert!(String::from_utf8_lossy(&output.stdout).contains(&*file.to_string_lossy()));
 
-    std::fs::write(&file, "max_fps = 0").unwrap();
+    std::fs::write(&file, "max_fps = 1001").unwrap();
     let output = check_discovered(home.path(), &[]).unwrap();
     assert!(!output.status.success());
     assert!(String::from_utf8_lossy(&output.stderr).contains(&*file.to_string_lossy()));
@@ -87,7 +87,7 @@ fn discovers_configuration_in_xdg_config_home() {
 fn explicit_configuration_overrides_discovery() {
     let home = tempfile::tempdir().unwrap();
     std::fs::create_dir(home.path().join("compust")).unwrap();
-    std::fs::write(home.path().join("compust/compust.toml"), "max_fps = 0").unwrap();
+    std::fs::write(home.path().join("compust/compust.toml"), "max_fps = 1001").unwrap();
     let output = check_discovered(home.path(), &["--config", "compust.example.toml"]).unwrap();
     assert!(output.status.success());
 }

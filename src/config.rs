@@ -176,18 +176,20 @@ impl Config {
             config.corner_radius <= 64,
             "corner_radius must be between 0 and 64"
         );
-        ensure!(
-            (1..=1000).contains(&config.max_fps),
-            "max_fps must be between 1 and 1000"
-        );
+        ensure!(config.max_fps <= 1000, "max_fps must be between 0 and 1000");
         for (index, rule) in config.rules.iter().enumerate() {
             rule.validate(index + 1)?;
         }
         Ok(config)
     }
 
+    /// The least time from the start of one frame to the start of the next; zero, from
+    /// `max_fps = 0`, leaves the pace to Present or to the damage that arrives.
     pub(crate) fn frame_interval(&self) -> Duration {
-        Duration::from_nanos(1_000_000_000 / u64::from(self.max_fps))
+        match self.max_fps {
+            0 => Duration::ZERO,
+            fps => Duration::from_nanos(1_000_000_000 / u64::from(fps)),
+        }
     }
 
     pub(crate) fn fade_duration(&self) -> Duration {
@@ -213,8 +215,8 @@ mod tests {
             "shadow_opacity = 101",
             "corner_radius = 65",
             "corner_radius = -1",
-            "max_fps = 0",
             "max_fps = 1001",
+            "max_fps = -1",
             "fade_ms = -1",
             "opactiy = 80",
             "backend = \"vulkan\"",
@@ -223,6 +225,19 @@ mod tests {
         ] {
             assert!(Config::parse(input).is_err(), "accepted {input}");
         }
+    }
+
+    #[test]
+    fn frame_cap_spans_zero_to_a_thousand() {
+        // Given the ends of the range, when parsed, then zero removes the interval.
+        let uncapped = Config::parse("max_fps = 0").unwrap();
+        assert_eq!(uncapped.frame_interval(), Duration::ZERO);
+        let fastest = Config::parse("max_fps = 1000").unwrap();
+        assert_eq!(fastest.frame_interval(), Duration::from_millis(1));
+        assert_eq!(
+            Config::default().frame_interval(),
+            Duration::from_nanos(8_333_333)
+        );
     }
 
     #[test]

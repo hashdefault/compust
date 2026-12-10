@@ -30,7 +30,7 @@ Each row links to its record.
 | [Rendering work](docs/ROADMAP.md#rendering-work-four-steps-done-on-one-desktop) | Released in 0.3.0-beta.1; measured on one desktop | Independent Compust benchmark scenes, stacking tracked without tree queries, region repaint, blur reuse, and occlusion |
 | [GPU renderer](docs/ROADMAP.md#rendering-backend-and-protocol-expansion) | Opt-in since 0.3.0-beta.1; recorded on one desktop | OpenGL ES through DRI3, drawing the same frames as XRender within two levels of color; XRender stays the default and the fallback |
 | [Rounded corners](docs/ROADMAP.md#rounded-corners-implemented) | In 0.3.0-beta.2; recorded on one AMD/Xorg display | Window corners rounded with their shadows and the blur behind them, in both renderers, globally or by rule |
-| [1.0 stable release](docs/ROADMAP.md#10-stable-release) | Current milestone; its features are in 0.3.0-beta.2: [shadows](docs/ROADMAP.md#10-step-1-shadows), [fullscreen unredirection](docs/ROADMAP.md#10-step-1-fullscreen-unredirection), and [rules by focus](docs/ROADMAP.md#10-step-1-rules-by-focus) | NVIDIA and more desktops, independent performance records, endurance runs, outside testers, and packaging |
+| [1.0 stable release](docs/ROADMAP.md#10-stable-release) | Current milestone; its features are in 0.3.0-beta.2: [shadows](docs/ROADMAP.md#10-step-1-shadows), [fullscreen unredirection](docs/ROADMAP.md#10-step-1-fullscreen-unredirection), and [rules by focus](docs/ROADMAP.md#10-step-1-rules-by-focus) | NVIDIA and more desktops, independent performance records, endurance runs, a month of use of a release candidate, and packaging |
 
 | Environment | Recorded there |
 | --- | --- |
@@ -174,13 +174,13 @@ unredirect_fullscreen = false
 | Setting | Meaning |
 | --- | --- |
 | `opacity` | Global opacity percentage, 0–100, multiplied by application opacity |
-| `fade_ms` | Opening/closing duration in milliseconds, 0–65535; zero disables fades |
+| `fade_ms` | Opening/closing duration in milliseconds, 0–65535; zero disables fades. Later versions may also use it to ease other changes of opacity |
 | `blur_radius` | Approximate blur radius in pixels, 0–16, rounded to 2, 4, 8, or 16; zero disables blur |
 | `shadow_radius` | How far a shadow spreads beyond its window in pixels, 0–64; zero, the default, draws no shadows |
 | `shadow_offset_x`, `shadow_offset_y` | Where a shadow lies from its window in pixels, −64 to 64: right and down, or left and up when negative |
 | `shadow_opacity` | How dark a shadow is where it is darkest, as a percentage, 0–100, multiplied by its window's opacity |
 | `corner_radius` | Radius of rounded window corners in pixels, 0–64; zero, the default, keeps corners square |
-| `max_fps` | Repaint ceiling, 1–1000; not a promise of actual frame rate |
+| `max_fps` | Repaint ceiling, 0–1000, where 0 sets none and Present alone paces frames; not a promise of actual frame rate |
 | `vsync` | Use Present if available; `false` selects direct XRender copying |
 | `unredirect_fullscreen` | `true` stops compositing while one opaque window covers the whole screen; `false`, the default, always composites |
 | `backend` | `"xrender"` draws through the X server; `"gl"` draws with OpenGL ES on the server's GPU, and falls back to XRender with a warning where it cannot |
@@ -260,7 +260,7 @@ A rule needs at least one of the first four fields, which choose windows, and at
 
 Compust reads these properties from the application's window inside the window manager's frame, and reads them again when they change, such as when a title changes. A window that names no type Compust knows is `dialog` when it is transient for another window and the window manager handles it, and `normal` otherwise, as EWMH specifies. A property that is missing or malformed matches no text. A closing window keeps the rules it had while it fades out.
 
-`focused` follows the root's `_NET_ACTIVE_WINDOW`, in which the window manager names the active application window; a frame around that window is focused with it. A rule with `focused = false` also matches menus, tooltips, and docks, so one meant to dim inactive windows usually gives `window_type = "normal"` as well. Under a window manager that does not set the property, every window counts as focused, and such a rule changes nothing. Openbox 3.6.1, i3 4.25.1, bspwm 0.9.12, and dwm 6.8 set it; Xmonad 0.18.1 sets it only with `XMonad.Hooks.EwmhDesktops`.
+`focused` follows the root's `_NET_ACTIVE_WINDOW`, in which the window manager names the active application window; a frame around that window is focused with it. A rule with `focused = false` also matches menus, tooltips, and docks, so one meant to dim inactive windows usually gives `window_type = "normal"` as well. Under a window manager that does not set the property, this version counts every window as focused, and such a rule changes nothing; a later version may follow the keyboard focus there instead. Openbox 3.6.1, i3 4.25.1, bspwm 0.9.12, and dwm 6.8 set it; Xmonad 0.18.1 sets it only with `XMonad.Hooks.EwmhDesktops`.
 
 ```sh
 ./target/release/compust --check-config --config compust.example.toml

@@ -7,7 +7,57 @@ use crate::{
     },
 };
 use anyhow::Result;
+use std::time::Duration;
 use x11rb::protocol::xproto::{ConfigureWindowAux, ConnectionExt as _, Window};
+
+/// Shows a long fade with `settings` and returns how many frames the server showed and over
+/// how many of its vblanks, after the fade's first frame.
+fn fade_frames(settings: &str) -> Result<(usize, u64)> {
+    let desktop = Desktop::new(&format!("fade_ms = 5000\nblur_radius = 0\n{settings}"))?;
+    let window = desktop.window(rect(20, 20), 0x0000_00ff)?;
+    let id = desktop.watch_presentations()?;
+    desktop.map(window)?;
+    desktop.presented(id)?;
+    let mscs = desktop.presentations_during(id, Duration::from_secs(1))?;
+    let (Some(first), Some(last)) = (mscs.first(), mscs.last()) else {
+        anyhow::bail!("no frame shown during the fade");
+    };
+    Ok((mscs.len() - 1, last - first))
+}
+
+#[test]
+fn a_frame_cap_at_the_display_rate_keeps_every_vblank() -> Result<()> {
+    // The cap counts from each frame's start, so a cap at the display's own rate still lets
+    // every vblank show a frame.
+    let (frames, vblanks) = fade_frames("max_fps = 60")?;
+    assert!(vblanks >= 30, "{vblanks} vblanks in a second");
+    assert!(
+        frames as u64 * 10 >= vblanks * 9,
+        "{frames} frames over {vblanks} vblanks"
+    );
+    Ok(())
+}
+
+#[test]
+fn a_frame_cap_below_the_display_rate_holds() -> Result<()> {
+    let (frames, vblanks) = fade_frames("max_fps = 20")?;
+    assert!(
+        (17..=21).contains(&frames),
+        "{frames} frames over {vblanks} vblanks at 20 frames per second"
+    );
+    Ok(())
+}
+
+#[test]
+fn zero_removes_the_frame_cap() -> Result<()> {
+    // Present still paces the frames, one per vblank.
+    let (frames, vblanks) = fade_frames("max_fps = 0")?;
+    assert!(
+        frames as u64 * 10 >= vblanks * 9 && frames as u64 <= vblanks,
+        "{frames} frames over {vblanks} vblanks"
+    );
+    Ok(())
+}
 
 #[test]
 fn falls_back_to_xrender_after_present_rejection() -> Result<()> {

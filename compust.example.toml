@@ -16,7 +16,8 @@ shadow_offset_y = 0
 shadow_opacity = 50
 # Radius of rounded window corners in pixels, 0..64. Zero keeps corners square.
 corner_radius = 0
-# Maximum repaint rate in frames per second, 1..1000; idle desktops do not repaint.
+# Maximum repaint rate in frames per second, 0..1000, where 0 sets no limit; idle desktops do
+# not repaint.
 max_fps = 120
 # Use Present when supported; the XRender fallback is not synchronized to vblank.
 vsync = true

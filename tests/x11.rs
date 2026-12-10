@@ -268,7 +268,7 @@ fn refuses_second_compositor_and_diagnoses_without_claiming() -> Result<()> {
     // An invalid configuration where Compust would look for one does not stop the diagnosis.
     let home = tempfile::tempdir()?;
     std::fs::create_dir(home.path().join("compust"))?;
-    std::fs::write(home.path().join("compust/compust.toml"), "max_fps = 0")?;
+    std::fs::write(home.path().join("compust/compust.toml"), "max_fps = 1001")?;
     let result = std::process::Command::new(env!("CARGO_BIN_EXE_compust"))
         .env("XDG_CONFIG_HOME", home.path())
         .args(["--display", &desktop.display, "--diagnose"])

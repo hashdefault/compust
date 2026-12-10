@@ -32,7 +32,7 @@ export const locales = {
       { state: 'In 0.3.0-beta.1', title: 'Rendering work', description: 'Compust benchmark scenes, region repaint, blur reuse, and occlusion, measured on one desktop.', anchor: 'rendering-work-four-steps-done-on-one-desktop' },
       { state: 'Opt-in in 0.3.0-beta.1', title: 'GPU renderer', description: 'OpenGL ES through DRI3, matching XRender within two levels of color on one recorded desktop. XRender stays the default.', anchor: 'rendering-backend-and-protocol-expansion' },
       { state: 'In 0.3.0-beta.2', title: 'Rounded corners', description: 'Window corners rounded with their shadows and the blur behind them, in both renderers, recorded on one display.', anchor: 'rounded-corners-implemented' },
-      { state: 'Current milestone', title: '1.0 stable release', description: 'Its features are in 0.3.0-beta.2: shadows, fullscreen unredirection, and rules by focus. Still to come: NVIDIA and more desktops, endurance runs, and outside testers.', anchor: '10-stable-release' },
+      { state: 'Current milestone', title: '1.0 stable release', description: 'Its features are in 0.3.0-beta.2: shadows, fullscreen unredirection, and rules by focus. Still to come: NVIDIA and more desktops, endurance runs, and a month of use of a release candidate.', anchor: '10-stable-release' },
     ],
     environmentsLabel: '03 / Tested environments', environmentsHeading: 'Three machines with recorded sessions.',
     environments: [
@@ -92,7 +92,7 @@ export const locales = {
       { state: 'Na 0.3.0-beta.1', title: 'Trabalho de renderização', description: 'Cenas de benchmark do Compust, repintura por regiões, reaproveitamento do desfoque e oclusão, medidos em um desktop.', anchor: 'trabalho-de-renderizacao-quatro-etapas-concluidas-em-um-desktop' },
       { state: 'Opcional na 0.3.0-beta.1', title: 'Renderizador de GPU', description: 'OpenGL ES por DRI3, igual ao XRender com diferença de até dois níveis de cor em um desktop registrado. O XRender continua como padrão.', anchor: 'backend-e-expansao-do-protocolo' },
       { state: 'Na 0.3.0-beta.2', title: 'Cantos arredondados', description: 'Cantos de janela arredondados com suas sombras e o desfoque atrás delas, nos dois renderizadores, registrados em uma tela.', anchor: 'cantos-arredondados-implementados' },
-      { state: 'Marco atual', title: 'Versão estável 1.0', description: 'Seus recursos estão na 0.3.0-beta.2: sombras, suspensão da composição em tela cheia e regras pelo foco. Ainda faltam: NVIDIA e mais desktops, testes de uso prolongado e testadores externos.', anchor: '10-versao-estavel' },
+      { state: 'Marco atual', title: 'Versão estável 1.0', description: 'Seus recursos estão na 0.3.0-beta.2: sombras, suspensão da composição em tela cheia e regras pelo foco. Ainda faltam: NVIDIA e mais desktops, testes de uso prolongado e um mês de uso de uma versão candidata.', anchor: '10-versao-estavel' },
     ],
     environmentsLabel: '03 / Ambientes testados', environmentsHeading: 'Três máquinas com sessões registradas.',
     environments: [
