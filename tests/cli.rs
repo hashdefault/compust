@@ -21,6 +21,23 @@ fn example_configuration_validates_without_an_x_server() {
 }
 
 #[test]
+fn modes_that_would_ignore_an_option_are_rejected() {
+    // Each pair names an option the other mode would silently drop.
+    for args in [
+        ["--check-config", "--diagnose"].as_slice(),
+        &["--diagnose", "--config", "compust.example.toml"],
+        &["--check-config", "--display", ":1"],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_compust"))
+            .env_remove("DISPLAY")
+            .args(args)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2), "{args:?}");
+    }
+}
+
+#[test]
 fn invalid_configuration_exits_with_failure_before_connecting() {
     use std::io::Write;
     let mut config = tempfile::NamedTempFile::new().unwrap();

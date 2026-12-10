@@ -1,5 +1,5 @@
 .\" SPDX-License-Identifier: MIT
-.TH COMPUST.TOML 5 2026-11-14 Compust "File Formats"
+.TH COMPUST.TOML 5 2026-12-10 Compust "File Formats"
 .nh
 .SH NAME
 compust.toml \- configuration of the compust compositor
@@ -38,7 +38,9 @@ reloads it.
 .BR opacity ,
 .BR max_fps ,
 .BR unredirect_fullscreen ,
-the shadow settings, and the opacity, blur, and shadow that rules give apply
+the shadow settings,
+.BR corner_radius ,
+and the opacity, blur, shadow, and corner radius that rules give apply
 from the next frame, to windows already open too.
 A new
 .BR fade_ms ,
@@ -146,6 +148,7 @@ all of those that the rule gives:
 .BR wm_class " (string)"
 The resource class, the second string of
 .BR WM_CLASS .
+It must not be empty.
 .TP
 .BR window_type " (string)"
 The EWMH type:

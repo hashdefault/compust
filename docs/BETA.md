@@ -108,6 +108,8 @@ Restore any startup line you changed. Logging out also ends Compust: when the X 
 
 ## Report a problem
 
+[Troubleshooting](TROUBLESHOOTING.md) explains Compust's messages, the Present and GPU fallbacks, tearing, and how to recover a frozen screen. If it does not solve the problem, report it.
+
 Collect the version, diagnostics, and monitor layout:
 
 ```sh

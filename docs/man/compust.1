@@ -1,5 +1,5 @@
 .\" SPDX-License-Identifier: MIT
-.TH COMPUST 1 2026-11-14 Compust "User Commands"
+.TH COMPUST 1 2026-12-10 Compust "User Commands"
 .nh
 .SH NAME
 compust \- experimental X11 compositor for Xorg and XLibre
@@ -76,7 +76,8 @@ reloads it.
 .B \-\-diagnose
 Report the server's extensions and whether blur and the GPU renderer can
 run, without becoming the compositor.
-It can run while another compositor is active.
+It can run while another compositor is active, and it does not read the
+configuration.
 .TP
 .B \-\-check\-config
 Validate the configuration, print the file it was read from, or that
@@ -200,6 +201,9 @@ The README in
 .IR /usr/share/doc/compust ,
 and the documentation at
 .UR https://github.com/hashdefault/compust
+.UE .
+Its troubleshooting guide explains Compust's messages and fallbacks:
+.UR https://github.com/hashdefault/compust/blob/main/docs/TROUBLESHOOTING.md
 .UE .
 .SH BUGS
 Report problems with the issue templates at

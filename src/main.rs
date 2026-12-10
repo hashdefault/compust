@@ -31,11 +31,11 @@ struct Cli {
     /// directories, then built-in defaults). Saving it reloads it, and so does SIGUSR1.
     #[arg(short, long)]
     config: Option<PathBuf>,
-    /// Inspect server extensions without becoming the compositor.
-    #[arg(long)]
+    /// Inspect server extensions without becoming the compositor or reading the configuration.
+    #[arg(long, conflicts_with_all = ["config", "check_config"])]
     diagnose: bool,
     /// Validate configuration without connecting to X11.
-    #[arg(long)]
+    #[arg(long, conflicts_with = "display")]
     check_config: bool,
 }
 
@@ -49,6 +49,12 @@ fn main() -> Result<()> {
         .with_writer(std::io::stderr)
         .with_target(false)
         .init();
+    if cli.diagnose {
+        // A broken configuration must not hide the server's extensions.
+        let session = session::Session::connect(cli.display.as_deref())?;
+        session.capabilities.report()?;
+        return Ok(());
+    }
     let source = config::Source::new(cli.config);
     let (config, path) = source.load()?;
     if cli.check_config {
@@ -60,10 +66,6 @@ fn main() -> Result<()> {
         return Ok(());
     }
     let session = session::Session::connect(cli.display.as_deref())?;
-    if cli.diagnose {
-        session.capabilities.report()?;
-        return Ok(());
-    }
     if let Some(path) = &path {
         tracing::info!(path = %path.display(), "configuration loaded");
     } else {

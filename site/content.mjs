@@ -53,6 +53,7 @@ export const locales = {
     guides: [
       { slug: 'getting-started', source: 'README.md', title: 'Getting started', description: 'Requirements, installation, configuration, and current limits.' },
       { slug: 'beta', source: 'docs/BETA.md', title: 'Beta testing', description: 'Install the beta, return to your previous compositor, and report problems.' },
+      { slug: 'troubleshooting', source: 'docs/TROUBLESHOOTING.md', title: 'Troubleshooting', description: 'Read Compust\'s messages, recover a frozen screen, and understand its fallbacks.' },
       { slug: 'architecture', source: 'docs/ARCHITECTURE.md', title: 'Architecture', description: 'Follow a window from an X11 event to the final frame.' },
       { slug: 'roadmap', source: 'docs/ROADMAP.md', title: 'Roadmap', description: 'The beta gates, recorded progress, and the 1.0 milestone.' },
       { slug: 'contributing', source: 'CONTRIBUTING.md', title: 'Contributing', description: 'Set up your environment, run tests, and prepare a pull request.' },
@@ -112,6 +113,7 @@ export const locales = {
     guides: [
       { slug: 'getting-started', source: 'README.pt-BR.md', title: 'Primeiros passos', description: 'Requisitos, instalação, configuração e limitações atuais.' },
       { slug: 'beta', source: 'docs/BETA.pt-BR.md', title: 'Teste da beta', description: 'Instale a beta, volte ao compositor anterior e relate problemas.' },
+      { slug: 'troubleshooting', source: 'docs/TROUBLESHOOTING.pt-BR.md', title: 'Solução de problemas', description: 'Entenda as mensagens do Compust, recupere uma tela congelada e conheça seus recursos alternativos.' },
       { slug: 'architecture', source: 'docs/ARCHITECTURE.pt-BR.md', title: 'Arquitetura', description: 'Acompanhe uma janela, do evento X11 ao quadro final.' },
       { slug: 'roadmap', source: 'docs/ROADMAP.pt-BR.md', title: 'Roteiro', description: 'Os critérios da beta, o progresso registrado e o marco 1.0.' },
       { slug: 'contributing', source: 'CONTRIBUTING.pt-BR.md', title: 'Como contribuir', description: 'Prepare o ambiente, execute os testes e envie um pull request.' },

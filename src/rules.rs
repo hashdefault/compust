@@ -121,6 +121,11 @@ impl Rule {
                 || self.corner_radius.is_some(),
             "rule {number} needs opacity, blur, fade_ms, shadow, or corner_radius"
         );
+        // An empty class string reads as no class, so `wm_class = ""` could never match.
+        ensure!(
+            self.wm_class.as_deref() != Some(""),
+            "rule {number}: wm_class must not be empty"
+        );
         ensure!(
             self.opacity.is_none_or(|opacity| opacity <= 100),
             "rule {number}: opacity must be between 0 and 100"
@@ -214,6 +219,10 @@ mod tests {
             ("opacity = 50", "rule 1 needs wm_class"),
             ("wm_class = \"a\"", "rule 1 needs opacity"),
             ("wm_class = \"a\"\nopacity = 101", "opacity must be"),
+            (
+                "wm_class = \"\"\nopacity = 50",
+                "wm_class must not be empty",
+            ),
             ("shadow = true", "rule 1 needs wm_class"),
             ("corner_radius = 8", "rule 1 needs wm_class"),
             (

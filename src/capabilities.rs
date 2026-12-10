@@ -142,7 +142,7 @@ impl Capabilities {
         writeln!(out, "GPU renderer: {gpu}")?;
         writeln!(
             out,
-            "Sync is a diagnostic probe only; frames rely on implicit synchronization."
+            "Sync: the GPU renderer fences the server's work before each frame; there is no explicit synchronization."
         )?;
         Ok(())
     }

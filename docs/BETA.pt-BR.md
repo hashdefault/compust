@@ -108,6 +108,8 @@ Restaure qualquer linha de inicialização que você alterou. Encerrar a sessão
 
 ## Relatar um problema
 
+A [solução de problemas](TROUBLESHOOTING.pt-BR.md) explica as mensagens do Compust, os recursos alternativos do Present e da GPU, o tearing e como recuperar uma tela congelada. Se ela não resolver o problema, relate-o.
+
 Colete a versão, o diagnóstico e a disposição dos monitores:
 
 ```sh
